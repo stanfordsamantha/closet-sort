@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4eddd">
+  <title>Closet Sort</title>
+  <!-- Home screen icon and name -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <meta name="apple-mobile-web-app-title" content="Closet Sort">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="stylesheet" href="style.css">
+  <!-- The app's look: Sage cottage -->
+  <link id="themeCss" rel="stylesheet" href="themes/sage.css">
+  <script>
+    // design-preview.html can show other looks: ?theme=blush, or ?theme=plain for none
+    (function () {
+      var theme = new URLSearchParams(location.search).get('theme');
+      var link = document.getElementById('themeCss');
+      if (theme === 'blush') link.href = 'themes/blush.css';
+      if (theme === 'plain') link.remove();
+    })();
+  </script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Closet Sort</h1>
+    <button id="backupBtn" class="ghost small" type="button">Backup</button>
+  </header>
+
+  <main>
+    <!-- CLOSET: grid of all items -->
+    <section id="view-closet" class="view">
+      <div id="filters" class="filters" role="group" aria-label="Filter items"></div>
+      <div id="grid" class="grid"></div>
+      <div id="emptyCloset" class="empty" hidden>
+        <p>No items here yet.</p>
+        <button type="button" class="primary" data-goto="add">Add your first item</button>
+      </div>
+    </section>
+
+    <!-- ADD / EDIT an item -->
+    <section id="view-add" class="view" hidden>
+      <form id="itemForm" novalidate>
+        <h2 id="formTitle">Add an item</h2>
+
+        <label class="photo-pick" for="photoInput">
+          <img id="photoPreview" alt="Selected photo" hidden>
+          <span id="photoHint">Tap to take or choose a photo</span>
+        </label>
+        <input type="file" id="photoInput" accept="image/*" class="visually-hidden">
+
+        <label>Category
+          <select name="category" required></select>
+        </label>
+
+        <label>Main color
+          <select name="color" required></select>
+        </label>
+
+        <label>Brand <span class="opt">(optional)</span>
+          <input name="brand" type="text" autocomplete="off" placeholder="e.g. Madewell">
+        </label>
+
+        <label>Style
+          <select name="style"></select>
+        </label>
+
+        <label>Condition
+          <select name="condition" required></select>
+        </label>
+
+        <label>Roughly what you paid <span class="opt">(optional, $)</span>
+          <input name="price" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 60">
+        </label>
+
+        <button type="submit" class="primary wide">Save item</button>
+        <button type="button" id="cancelEdit" class="ghost wide" hidden>Cancel</button>
+      </form>
+    </section>
+
+    <!-- OUTFITS -->
+    <section id="view-outfits" class="view" hidden>
+      <h2>Outfit maker</h2>
+      <p class="hint">Uses only items marked <strong>Keep</strong>. Tap a piece to lock it, then shuffle the rest.</p>
+      <div id="outfitBoard" class="outfit"></div>
+      <div class="row">
+        <button id="shuffleBtn" type="button" class="primary">Shuffle</button>
+        <button id="saveOutfitBtn" type="button">Save outfit</button>
+      </div>
+      <h3>Saved outfits</h3>
+      <div id="savedOutfits" class="saved"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar" aria-label="Main">
+    <button type="button" data-view="closet" aria-current="page">Closet</button>
+    <button type="button" data-view="add">＋ Add</button>
+    <button type="button" data-view="outfits">Outfits</button>
+  </nav>
+
+  <!-- Item details pop-up -->
+  <dialog id="detailDialog">
+    <div id="detailBody"></div>
+  </dialog>
+
+  <!-- Backup pop-up -->
+  <dialog id="backupDialog">
+    <h2>Backup</h2>
+    <p class="hint">Your closet is saved only in this browser on this device. Download a backup now and then, so you don't lose it if you clear your browser data or switch phones.</p>
+    <button id="exportBtn" type="button" class="primary wide">Download backup file</button>
+    <label class="button wide" for="importInput">Restore from backup file</label>
+    <input id="importInput" type="file" accept=".json,application/json" class="visually-hidden">
+    <button type="button" class="ghost wide" data-close>Close</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

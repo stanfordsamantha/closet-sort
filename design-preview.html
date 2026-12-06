@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Closet Sort — design preview</title>
+  <style>
+    body {
+      margin: 0; padding: 28px 24px 60px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #f4f2ef; color: #2b2622;
+    }
+    h1 { margin: 0 0 6px; font-size: 1.6rem; }
+    h2 { margin: 0 0 4px; font-size: 1.25rem; }
+    p { margin: 0 0 16px; color: #6b625b; max-width: 70ch; }
+    section { margin-top: 36px; }
+    .phones { display: flex; gap: 28px; overflow-x: auto; padding: 14px 6px 10px; }
+    figure { margin: 0; flex: none; }
+    iframe {
+      display: block; width: 375px; height: 740px; border: 0; border-radius: 34px;
+      background: #fff; box-shadow: 0 0 0 10px #1d1b1a, 0 14px 30px rgba(0, 0, 0, .25);
+      margin: 10px;
+    }
+    figcaption { text-align: center; margin-top: 14px; font-weight: 600; color: #4a433e; }
+  </style>
+</head>
+<body>
+  <h1>Closet Sort: design preview</h1>
+  <p>The same app shown in each look, with sample clothes. Each phone is the real app running, so you can tap around in it. Nothing here touches your own closet.</p>
+
+  <div id="rows"></div>
+
+  <script>
+    const designs = [
+      { theme: 'sage', name: 'Sage cottage (in use)',
+        about: 'The look the app uses now. From the sage "Group Project" slide: sage-and-cream ticking stripes, cream lace edges, framed cream panels, soft serif headings, and antique-gold accents.' },
+      { theme: 'blush', name: 'Blush stripes (not used)',
+        about: 'From the pink fashion slide: candy stripes, a dark rose header with lace trim, hand-lettered headings, and an oval portrait frame around each item photo.' },
+      { theme: 'plain', name: 'Original plain look (not used)',
+        about: 'The look the app had before a design was chosen.' },
+    ];
+    const screens = [
+      ['Closet', ''],
+      ['Item details', '&detail=d3'],
+      ['Outfits', '&view=outfits'],
+    ];
+    document.getElementById('rows').innerHTML = designs.map((d) => `
+      <section>
+        <h2>${d.name}</h2>
+        <p>${d.about}</p>
+        <div class="phones">
+          ${screens.map(([label, extra]) => `
+            <figure>
+              <iframe src="index.html?demo&theme=${d.theme}${extra}" title="${d.name}: ${label}" loading="lazy"></iframe>
+              <figcaption>${label}</figcaption>
+            </figure>`).join('')}
+        </div>
+      </section>`).join('');
+  </script>
+</body>
+</html>
