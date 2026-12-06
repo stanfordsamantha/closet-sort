@@ -1,0 +1,103 @@
+/* =========================================================
+   Design 2 — "Sage cottage"
+   Based on the sage "Group Project" slide: sage-and-cream
+   ticking stripes, cream lace edges, framed cream plaques,
+   soft serif headings, a touch of antique gold.
+   Loaded on top of style.css, so it only overrides the look.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Lora:wght@400;600&display=swap');
+
+:root {
+  --bg: #dcd8bf;
+  --card: #f1eee8;
+  --ink: #48524b;
+  --muted: #76806f;
+  --line: #c6cfc6;
+  --frame: #b3c5bc;
+  --accent: #66796d;
+  --keep: #66796d;
+  --sell: #5f7896;
+  --donate: #a6654f;
+  --undecided: #8f938a;
+  --gold: #b98d3a;
+  --lace: #f4eddd;
+}
+
+body {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0 46px,
+      rgba(140, 110, 85, .35) 46px 47px, transparent 47px 50px,
+      rgba(140, 110, 85, .35) 50px 51px, transparent 51px 92px),
+    repeating-linear-gradient(90deg, #a9bfb7 0 46px, #ddd8bf 46px 92px) fixed;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  color: var(--accent);
+}
+h2 { font-size: 1.5rem; }
+
+/* Header: cream band with lace scallops below */
+.topbar { background: var(--lace); border-bottom: 0; }
+.topbar h1 { font-size: 1.45rem; }
+.topbar::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 4px 3px, #dcd2bd 0 2px, transparent 2.5px) 6px 3px / 24px 10px repeat-x,
+    radial-gradient(circle at 50% 0, var(--lace) 0 11px, transparent 11.5px) 0 0 / 24px 16px repeat-x;
+}
+
+main { padding-top: 30px; }
+
+/* Each screen sits on a framed cream "label plaque" */
+main .view {
+  background: var(--card);
+  border: 3px solid var(--frame);
+  outline: 1.5px solid var(--frame);
+  outline-offset: -10px;
+  border-radius: 26px;
+  padding: 22px 20px;
+}
+
+/* Buttons */
+button, .button { background: #fbf9f4; border-color: var(--line); }
+button.primary { background: var(--accent); border-color: var(--accent); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+
+/* Closet cards */
+.card { border: 2px solid #ccd7d0; border-radius: 16px; background: #fbf9f4; }
+.card img, .piece img { background: #ece8df; }
+
+/* Item details pop-up: same plaque frame */
+dialog {
+  background: var(--card);
+  border: 3px solid var(--frame);
+  outline: 1.5px solid var(--frame); outline-offset: -10px;
+  padding-left: 20px; padding-right: 20px;
+}
+.detail-photo { border-radius: 18px; border: 3px solid var(--frame); background: #ece8df; }
+#detailBody h2 { text-align: center; }
+.meta { text-align: center; }
+.suggest { background: #fbf9f4; }
+
+/* Form */
+.photo-pick { border-color: var(--frame); background: #fbf9f4; }
+
+/* Outfits: antique gold marks a locked piece */
+.piece { border-radius: 16px; background: #fbf9f4; }
+.piece.locked { border-color: var(--gold); }
+.saved-row { background: #fbf9f4; border: 2px solid #ccd7d0; }
+
+/* Bottom tabs: cream band with lace scallops on top */
+.tabbar { background: var(--lace); border-top: 0; }
+.tabbar::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, var(--lace) 0 11px, transparent 11.5px) 0 0 / 24px 14px repeat-x;
+}
+.tabbar button { color: var(--muted); font-family: 'Fraunces', Georgia, serif; }
+.tabbar button[aria-current="page"] { color: var(--accent); box-shadow: inset 0 3px 0 var(--gold); }
+
+.toast { background: var(--accent); }
