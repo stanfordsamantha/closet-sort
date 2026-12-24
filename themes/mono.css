@@ -1,0 +1,108 @@
+/* =========================================================
+   "Cottage in grayscale"
+   The Sage cottage design in black, white and gray:
+   ticking stripes, white lace edges, framed panels,
+   soft serif headings, black accents.
+   Your clothing photos and color dots keep their real colors.
+   Loaded on top of style.css, so it only overrides the look.
+   ========================================================= */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Lora:wght@400;600&display=swap');
+
+:root {
+  --bg: #e3e3e3;
+  --card: #f4f4f4;
+  --ink: #2b2b2b;
+  --muted: #6b6b6b;
+  --line: #cfcfcf;
+  --frame: #b4b4b4;
+  --accent: #3d3d3d;
+  --keep: #2b2b2b;
+  --sell: #5c5c5c;
+  --donate: #777777;
+  --undecided: #dcdcdc;
+  --gold: #111111;
+  --lace: #fbfbfb;
+}
+
+body {
+  font-family: 'Lora', Georgia, 'Times New Roman', serif;
+  background:
+    repeating-linear-gradient(90deg,
+      transparent 0 46px,
+      rgba(0, 0, 0, .22) 46px 47px, transparent 47px 50px,
+      rgba(0, 0, 0, .22) 50px 51px, transparent 51px 92px),
+    repeating-linear-gradient(90deg, #bdbdbd 0 46px, #e6e6e6 46px 92px) fixed;
+}
+
+h1, h2, h3 {
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 600;
+  color: var(--accent);
+}
+h2 { font-size: 1.5rem; }
+
+/* Header: white band with lace scallops below */
+.topbar { background: var(--lace); border-bottom: 0; }
+.topbar h1 { font-size: 1.45rem; }
+.topbar::after {
+  content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 16px; pointer-events: none;
+  background:
+    radial-gradient(ellipse 4px 3px, #d6d6d6 0 2px, transparent 2.5px) 6px 3px / 24px 10px repeat-x,
+    radial-gradient(circle at 50% 0, var(--lace) 0 11px, transparent 11.5px) 0 0 / 24px 16px repeat-x;
+}
+
+main { padding-top: 30px; }
+
+/* Each screen sits on a framed "label plaque" */
+main .view {
+  background: var(--card);
+  border: 3px solid var(--frame);
+  outline: 1.5px solid var(--frame);
+  outline-offset: -10px;
+  border-radius: 26px;
+  padding: 22px 20px;
+}
+
+/* Buttons */
+button, .button { background: #ffffff; border-color: var(--line); }
+button.primary { background: var(--accent); border-color: var(--accent); }
+.filters button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+
+/* Light gray "Undecided" needs dark text */
+.badge:not(.keep):not(.sell):not(.donate) { color: #2b2b2b; }
+.status-row button.on[data-status=undecided] { color: #2b2b2b; }
+
+/* Closet cards */
+.card { border: 2px solid #d4d4d4; border-radius: 16px; background: #ffffff; }
+.card img, .piece img { background: #ececec; }
+
+/* Item details pop-up: same plaque frame */
+dialog {
+  background: var(--card);
+  border: 3px solid var(--frame);
+  outline: 1.5px solid var(--frame); outline-offset: -10px;
+  padding-left: 20px; padding-right: 20px;
+}
+.detail-photo { border-radius: 18px; border: 3px solid var(--frame); background: #ececec; }
+#detailBody h2 { text-align: center; }
+.meta { text-align: center; }
+.suggest { background: #ffffff; }
+
+/* Form */
+.photo-pick { border-color: var(--frame); background: #ffffff; }
+
+/* Outfits: black outline marks a locked piece */
+.piece { border-radius: 16px; background: #ffffff; }
+.piece.locked { border-color: var(--gold); }
+.saved-row { background: #ffffff; border: 2px solid #d4d4d4; }
+
+/* Bottom tabs: white band with lace scallops on top */
+.tabbar { background: var(--lace); border-top: 0; }
+.tabbar::before {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: 14px; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, var(--lace) 0 11px, transparent 11.5px) 0 0 / 24px 14px repeat-x;
+}
+.tabbar button { color: var(--muted); font-family: 'Fraunces', Georgia, serif; }
+.tabbar button[aria-current="page"] { color: var(--accent); box-shadow: inset 0 3px 0 var(--gold); }
+
+.toast { background: var(--accent); }
